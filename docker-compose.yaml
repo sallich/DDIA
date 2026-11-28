@@ -1,0 +1,210 @@
+name: ddia-hw3
+
+x-kafka-common: &kafka-common
+  image: apache/kafka:3.9.1
+  restart: unless-stopped
+  networks: [events]
+  environment: &kafka-environment
+    CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+    KAFKA_PROCESS_ROLES: broker,controller
+    KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-1:9093,2@kafka-2:9093,3@kafka-3:9093
+    KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+    KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT
+    KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+    KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+    KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    KAFKA_NUM_PARTITIONS: "3"
+    KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "3"
+    KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "3"
+    KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "2"
+    KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+    KAFKA_HEAP_OPTS: -Xms256m -Xmx256m
+  healthcheck:
+    test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "127.0.0.1:9092", "--list"]
+    interval: 5s
+    timeout: 5s
+    retries: 30
+    start_period: 20s
+
+x-app-common: &app-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: ddia-hw3/events:0.1.0
+  restart: "no"
+  networks: [events]
+  depends_on:
+    kafka-init: { condition: service_completed_successfully }
+    postgres: { condition: service_healthy }
+
+x-kafka-client-env: &kafka-client-env
+  KAFKA_BOOTSTRAP_SERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
+  KAFKA_TOPIC: events
+  KAFKA_DLT_TOPIC: events.dlt
+
+x-sink-env: &sink-env
+  POSTGRES_JDBC_URL: jdbc:postgresql://postgres:5432/events
+  POSTGRES_USER: events
+  POSTGRES_PASSWORD: events
+
+services:
+  # Kafka: 3 combined KRaft broker/controller nodes
+
+  kafka-1:
+    <<: *kafka-common
+    container_name: hw3-kafka-1
+    environment:
+      <<: *kafka-environment
+      KAFKA_NODE_ID: "1"
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-1:9092,EXTERNAL://localhost:19092
+    ports: ["19092:9094"]
+    volumes: [kafka-1-data:/var/lib/kafka/data]
+
+  kafka-2:
+    <<: *kafka-common
+    container_name: hw3-kafka-2
+    environment:
+      <<: *kafka-environment
+      KAFKA_NODE_ID: "2"
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-2:9092,EXTERNAL://localhost:19093
+    ports: ["19093:9094"]
+    volumes: [kafka-2-data:/var/lib/kafka/data]
+
+  kafka-3:
+    <<: *kafka-common
+    container_name: hw3-kafka-3
+    environment:
+      <<: *kafka-environment
+      KAFKA_NODE_ID: "3"
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-3:9092,EXTERNAL://localhost:19094
+    ports: ["19094:9094"]
+    volumes: [kafka-3-data:/var/lib/kafka/data]
+
+  kafka-init:
+    image: apache/kafka:3.9.1
+    container_name: hw3-kafka-init
+    restart: "no"
+    networks: [events]
+    depends_on:
+      kafka-1: { condition: service_healthy }
+      kafka-2: { condition: service_healthy }
+      kafka-3: { condition: service_healthy }
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 \
+          --create --if-not-exists --topic events --partitions 3 --replication-factor 3 \
+          --config min.insync.replicas=2
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 \
+          --create --if-not-exists --topic events.dlt --partitions 3 --replication-factor 3
+
+  # Sink
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: hw3-postgres
+    restart: unless-stopped
+    networks: [events]
+    environment:
+      POSTGRES_DB: events
+      POSTGRES_USER: events
+      POSTGRES_PASSWORD: events
+    ports: ["${POSTGRES_PORT:-5432}:5432"]
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U events -d events"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Producers
+
+  producer-1:
+    <<: *app-common
+    container_name: hw3-producer-1
+    command: ["producer"]
+    environment:
+      <<: *kafka-client-env
+      POD_ID: producer-1
+      KEY_MODE: ${KEY_MODE:-user_id}
+      EVENTS_PER_SECOND: ${EVENTS_PER_SECOND:-10}
+      POISON_RATE: ${POISON_RATE:-0.02}
+
+  producer-2:
+    <<: *app-common
+    container_name: hw3-producer-2
+    command: ["producer"]
+    environment:
+      <<: *kafka-client-env
+      POD_ID: producer-2
+      KEY_MODE: ${KEY_MODE:-user_id}
+      EVENTS_PER_SECOND: ${EVENTS_PER_SECOND:-10}
+      POISON_RATE: ${POISON_RATE:-0.02}
+
+  producer-3:
+    <<: *app-common
+    container_name: hw3-producer-3
+    command: ["producer"]
+    environment:
+      <<: *kafka-client-env
+      POD_ID: producer-3
+      KEY_MODE: ${KEY_MODE:-user_id}
+      EVENTS_PER_SECOND: ${EVENTS_PER_SECOND:-10}
+      POISON_RATE: ${POISON_RATE:-0.02}
+
+  # Consumers
+
+  consumer-1:
+    <<: *app-common
+    container_name: hw3-consumer-1
+    command: ["consumer"]
+    environment:
+      <<: [*kafka-client-env, *sink-env]
+      POD_ID: consumer-1
+      CONSUMER_GROUP: events-processor
+      AUTO_OFFSET_RESET: ${AUTO_OFFSET_RESET:-}
+      PROCESSING_DELAY_MS: ${PROCESSING_DELAY_MS:-25}
+
+  consumer-2:
+    <<: *app-common
+    container_name: hw3-consumer-2
+    command: ["consumer"]
+    environment:
+      <<: [*kafka-client-env, *sink-env]
+      POD_ID: consumer-2
+      CONSUMER_GROUP: events-processor
+      AUTO_OFFSET_RESET: ${AUTO_OFFSET_RESET:-}
+      PROCESSING_DELAY_MS: ${PROCESSING_DELAY_MS:-25}
+
+  consumer-3:
+    <<: *app-common
+    container_name: hw3-consumer-3
+    command: ["consumer"]
+    environment:
+      <<: [*kafka-client-env, *sink-env]
+      POD_ID: consumer-3
+      CONSUMER_GROUP: events-processor
+      AUTO_OFFSET_RESET: ${AUTO_OFFSET_RESET:-}
+      PROCESSING_DELAY_MS: ${PROCESSING_DELAY_MS:-25}
+
+  verify:
+    <<: *app-common
+    container_name: hw3-verify
+    profiles: [tools]
+    # Manual verification must never rerun the one-shot Kafka topic initializer
+    depends_on: []
+    command: ["verify"]
+    environment:
+      <<: [*kafka-client-env, *sink-env]
+      GITHUB_LOGIN: ${GITHUB_LOGIN:-}
+
+networks:
+  events:
+    driver: bridge
+
+volumes:
+  kafka-1-data:
+  kafka-2-data:
+  kafka-3-data:
+  postgres-data:
