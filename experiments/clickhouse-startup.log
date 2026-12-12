@@ -1,0 +1,15 @@
+hw4-clickhouse  | /entrypoint.sh: create new user 'default' instead 'default'
+hw4-clickhouse  | Processing configuration file '/etc/clickhouse-server/config.xml'.
+hw4-clickhouse  | Merging configuration file '/etc/clickhouse-server/config.d/docker_related_config.xml'.
+hw4-clickhouse  | Logging trace to /var/log/clickhouse-server/clickhouse-server.log
+hw4-clickhouse  | Logging errors to /var/log/clickhouse-server/clickhouse-server.err.log
+hw4-clickhouse  | 
+hw4-clickhouse  | /entrypoint.sh: create database 'default'
+hw4-clickhouse  | /entrypoint.sh: running /docker-entrypoint-initdb.d/01_schema.sql
+hw4-clickhouse  | 
+hw4-clickhouse  | 
+hw4-clickhouse  | /entrypoint.sh: running /docker-entrypoint-initdb.d/02_users.sql
+hw4-clickhouse  | Processing configuration file '/etc/clickhouse-server/config.xml'.
+hw4-clickhouse  | Merging configuration file '/etc/clickhouse-server/config.d/docker_related_config.xml'.
+hw4-clickhouse  | Logging trace to /var/log/clickhouse-server/clickhouse-server.log
+hw4-clickhouse  | Logging errors to /var/log/clickhouse-server/clickhouse-server.err.log

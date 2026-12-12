@@ -1,0 +1,17 @@
+[versions]
+kotlin = "2.4.21"
+junit = "5.14.4"
+hadoop = "3.4.1"
+jedis = "5.2.0"
+
+[libraries]
+hadoop-common = { module = "org.apache.hadoop:hadoop-common", version.ref = "hadoop" }
+hadoop-mapreduce-client-core = { module = "org.apache.hadoop:hadoop-mapreduce-client-core", version.ref = "hadoop" }
+hadoop-mapreduce-client-jobclient = { module = "org.apache.hadoop:hadoop-mapreduce-client-jobclient", version.ref = "hadoop" }
+jedis = { module = "redis.clients:jedis", version.ref = "jedis" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

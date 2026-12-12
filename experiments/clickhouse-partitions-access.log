@@ -1,0 +1,15 @@
+partition	parts	rows
+202609	4	2132535
+202610	4	3446272
+202611	4	3327267
+202612	4	1093926
+name	auth_type
+analyst_ro	['sha256_password']
+default	['plaintext_password']
+name
+analyst_readonly
+default
+readonly
+name
+analyst_hourly
+default

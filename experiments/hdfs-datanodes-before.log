@@ -1,0 +1,81 @@
+WARNING: log4j.properties is not found. HADOOP_CONF_DIR may be incomplete.
+Configured Capacity: 3243303530496 (2.95 TB)
+Present Capacity: 3041623973925 (2.77 TB)
+DFS Remaining: 3040823218176 (2.77 TB)
+DFS Used: 800755749 (763.66 MB)
+DFS Used%: 0.03%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (3):
+
+Name: 172.19.0.3:9866 (hw4-datanode-2.ddia-hw4_ddia)
+Hostname: datanode-2
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 264298496 (252.05 MB)
+Non DFS Used: 12236783616 (11.40 GB)
+DFS Remaining: 1013607739392 (944.00 GB)
+DFS Used%: 0.02%
+DFS Remaining%: 93.76%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Thu Dec 10 19:49:30 UTC 2026
+Last Block Report: Thu Dec 10 19:38:32 UTC 2026
+Num of Blocks: 16
+
+
+Name: 172.19.0.4:9866 (hw4-datanode-1.ddia-hw4_ddia)
+Hostname: datanode-1
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 264298496 (252.05 MB)
+Non DFS Used: 12236783616 (11.40 GB)
+DFS Remaining: 1013607739392 (944.00 GB)
+DFS Used%: 0.02%
+DFS Remaining%: 93.76%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Thu Dec 10 19:49:29 UTC 2026
+Last Block Report: Thu Dec 10 19:38:32 UTC 2026
+Num of Blocks: 16
+
+
+Name: 172.19.0.5:9866 (hw4-datanode-3.ddia-hw4_ddia)
+Hostname: datanode-3
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 272158757 (259.55 MB)
+Non DFS Used: 12228923355 (11.39 GB)
+DFS Remaining: 1013607739392 (944.00 GB)
+DFS Used%: 0.03%
+DFS Remaining%: 93.76%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Thu Dec 10 19:49:29 UTC 2026
+Last Block Report: Thu Dec 10 19:38:32 UTC 2026
+Num of Blocks: 16

@@ -1,0 +1,1010 @@
+MapReduce mode: no-combiner
+WARNING: log4j.properties is not found. HADOOP_CONF_DIR may be incomplete.
+WARNING: log4j.properties is not found. HADOOP_CONF_DIR may be incomplete.
+2026-12-10 19:58:32,973 WARN  [main] impl.MetricsConfig (MetricsConfig.java:loadFirst(138)) - Cannot locate configuration: tried hadoop-metrics2-jobtracker.properties,hadoop-metrics2.properties
+2026-12-10 19:58:33,240 INFO  [main] impl.MetricsSystemImpl (MetricsSystemImpl.java:startTimer(378)) - Scheduled Metric snapshot period at 10 second(s).
+2026-12-10 19:58:33,240 INFO  [main] impl.MetricsSystemImpl (MetricsSystemImpl.java:start(191)) - JobTracker metrics system started
+2026-12-10 19:58:34,435 INFO  [main] input.FileInputFormat (FileInputFormat.java:listStatus(302)) - Total input files to process : 1
+2026-12-10 19:58:34,718 INFO  [main] mapreduce.JobSubmitter (JobSubmitter.java:submitJobInternal(203)) - number of splits:16
+2026-12-10 19:58:35,050 INFO  [main] mapreduce.JobSubmitter (JobSubmitter.java:printTokens(299)) - Submitting tokens for job: job_local953883882_0001
+2026-12-10 19:58:35,070 INFO  [main] mapreduce.JobSubmitter (JobSubmitter.java:printTokens(300)) - Executing with tokens: []
+2026-12-10 19:58:35,407 INFO  [main] mapreduce.Job (Job.java:submit(1681)) - The url to track the job: http://localhost:8080/
+2026-12-10 19:58:35,411 INFO  [main] mapreduce.Job (Job.java:monitorAndPrintJob(1726)) - Running job: job_local953883882_0001
+2026-12-10 19:58:35,413 INFO  [Thread-8] mapred.LocalJobRunner (LocalJobRunner.java:createOutputCommitter(501)) - OutputCommitter set in config null
+2026-12-10 19:58:35,428 INFO  [Thread-8] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:35,431 INFO  [Thread-8] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:35,432 INFO  [Thread-8] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:35,433 INFO  [Thread-8] mapred.LocalJobRunner (LocalJobRunner.java:createOutputCommitter(519)) - OutputCommitter is org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter
+2026-12-10 19:58:35,607 INFO  [Thread-8] mapred.LocalJobRunner (LocalJobRunner.java:runTasks(478)) - Waiting for map tasks
+2026-12-10 19:58:35,608 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000000_0
+2026-12-10 19:58:35,703 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:35,704 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:35,706 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:35,791 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:58:35,805 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:0+16777216
+2026-12-10 19:58:35,890 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:58:35,890 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:58:35,891 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:58:35,891 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:58:35,891 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:58:35,909 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:58:36,425 INFO  [main] mapreduce.Job (Job.java:monitorAndPrintJob(1747)) - Job job_local953883882_0001 running in uber mode : false
+2026-12-10 19:58:36,427 INFO  [main] mapreduce.Job (Job.java:monitorAndPrintJob(1754)) -  map 0% reduce 0%
+2026-12-10 19:58:38,748 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:58:38,749 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:58:38,750 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:58:38,750 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4432170; bufvoid = 104857600
+2026-12-10 19:58:38,750 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438336(101753344); length = 776061/6553600
+2026-12-10 19:58:39,228 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:58:39,257 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000000_0 is done. And is in the process of committing
+2026-12-10 19:58:39,269 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:58:39,270 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000000_0' done.
+2026-12-10 19:58:39,304 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000000_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=12061
+		FILE: Number of bytes written=5543132
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=16781312
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=5
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194249
+		Map output records=194016
+		Map output bytes=4432170
+		Map output materialized bytes=4820208
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194016
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=295
+		Total committed heap usage (bytes)=711983104
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=233
+2026-12-10 19:58:39,304 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000000_0
+2026-12-10 19:58:39,311 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000001_0
+2026-12-10 19:58:39,316 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:39,316 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:39,319 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:39,330 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:58:39,335 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:16777216+16777216
+2026-12-10 19:58:39,377 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:58:39,378 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:58:39,378 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:58:39,378 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:58:39,378 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:58:39,379 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:58:39,434 INFO  [main] mapreduce.Job (Job.java:monitorAndPrintJob(1754)) -  map 100% reduce 0%
+2026-12-10 19:58:42,085 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:58:42,086 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:58:42,086 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:58:42,086 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4431099; bufvoid = 104857600
+2026-12-10 19:58:42,086 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438188(101752752); length = 776209/6553600
+2026-12-10 19:58:42,299 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:58:42,308 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000001_0 is done. And is in the process of committing
+2026-12-10 19:58:42,318 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:58:42,318 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000001_0' done.
+2026-12-10 19:58:42,319 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000001_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=13804
+		FILE: Number of bytes written=10362375
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=33562624
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=7
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194258
+		Map output records=194053
+		Map output bytes=4431099
+		Map output materialized bytes=4819211
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194053
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=373
+		Total committed heap usage (bytes)=946864128
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=205
+2026-12-10 19:58:42,321 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000001_0
+2026-12-10 19:58:42,321 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000002_0
+2026-12-10 19:58:42,325 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:42,326 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:42,326 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:42,327 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:58:42,331 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:33554432+16777216
+2026-12-10 19:58:42,369 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:58:42,369 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:58:42,370 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:58:42,370 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:58:42,370 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:58:42,375 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:58:44,678 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:58:44,679 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:58:44,679 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:58:44,679 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4431772; bufvoid = 104857600
+2026-12-10 19:58:44,679 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438288(101753152); length = 776109/6553600
+2026-12-10 19:58:44,808 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:58:44,813 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000002_0 is done. And is in the process of committing
+2026-12-10 19:58:44,820 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:58:44,820 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000002_0' done.
+2026-12-10 19:58:44,821 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000002_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=15547
+		FILE: Number of bytes written=15182241
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=50343936
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=9
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194207
+		Map output records=194028
+		Map output bytes=4431772
+		Map output materialized bytes=4819834
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194028
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=242
+		Total committed heap usage (bytes)=1058013184
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=179
+2026-12-10 19:58:44,822 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000002_0
+2026-12-10 19:58:44,822 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000003_0
+2026-12-10 19:58:44,824 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:44,824 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:44,824 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:44,825 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:58:44,828 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:50331648+16777216
+2026-12-10 19:58:44,847 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:58:44,847 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:58:44,848 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:58:44,848 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:58:44,848 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:58:44,849 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:58:45,814 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:58:45,815 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:58:45,815 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:58:45,815 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4431239; bufvoid = 104857600
+2026-12-10 19:58:45,815 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438240(101752960); length = 776157/6553600
+2026-12-10 19:58:45,951 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:58:45,954 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000003_0 is done. And is in the process of committing
+2026-12-10 19:58:45,962 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:58:45,962 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000003_0' done.
+2026-12-10 19:58:45,963 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000003_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=17290
+		FILE: Number of bytes written=20001598
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=67125248
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=11
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194233
+		Map output records=194040
+		Map output bytes=4431239
+		Map output materialized bytes=4819325
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194040
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=75
+		Total committed heap usage (bytes)=1112014848
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=193
+2026-12-10 19:58:45,964 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000003_0
+2026-12-10 19:58:45,964 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000004_0
+2026-12-10 19:58:45,966 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:45,966 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:45,966 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:45,967 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:58:45,969 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:67108864+16777216
+2026-12-10 19:58:45,988 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:58:45,988 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:58:45,988 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:58:45,988 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:58:45,989 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:58:45,993 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:58:46,973 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:58:46,973 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:58:46,974 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:58:46,974 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4433197; bufvoid = 104857600
+2026-12-10 19:58:46,974 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438396(101753584); length = 776001/6553600
+2026-12-10 19:58:47,098 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:58:47,104 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000004_0 is done. And is in the process of committing
+2026-12-10 19:58:47,113 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:58:47,113 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000004_0' done.
+2026-12-10 19:58:47,114 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000004_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=19033
+		FILE: Number of bytes written=24822835
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=83906560
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=13
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194212
+		Map output records=194001
+		Map output bytes=4433197
+		Map output materialized bytes=4821205
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194001
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=77
+		Total committed heap usage (bytes)=1166016512
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=211
+2026-12-10 19:58:47,114 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000004_0
+2026-12-10 19:58:47,114 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000005_0
+2026-12-10 19:58:47,117 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:47,117 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:47,118 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:47,118 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:58:47,124 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:83886080+16777216
+2026-12-10 19:58:47,147 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:58:47,147 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:58:47,147 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:58:47,147 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:58:47,147 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:58:47,148 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:58:48,725 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:58:48,726 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:58:48,726 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:58:48,727 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4431742; bufvoid = 104857600
+2026-12-10 19:58:48,727 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438300(101753200); length = 776097/6553600
+2026-12-10 19:58:48,874 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:58:48,878 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000005_0 is done. And is in the process of committing
+2026-12-10 19:58:48,885 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:58:48,886 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000005_0' done.
+2026-12-10 19:58:48,886 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000005_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=20264
+		FILE: Number of bytes written=29642665
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=100687872
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=15
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194221
+		Map output records=194025
+		Map output bytes=4431742
+		Map output materialized bytes=4819798
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194025
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=128
+		Total committed heap usage (bytes)=1207435264
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=196
+2026-12-10 19:58:48,887 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000005_0
+2026-12-10 19:58:48,887 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000006_0
+2026-12-10 19:58:48,891 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:48,892 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:48,892 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:48,892 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:58:48,895 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:100663296+16777216
+2026-12-10 19:58:48,924 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:58:48,925 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:58:48,925 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:58:48,925 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:58:48,926 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:58:48,928 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:58:50,874 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:58:50,874 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:58:50,875 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:58:50,875 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4432353; bufvoid = 104857600
+2026-12-10 19:58:50,876 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438332(101753328); length = 776065/6553600
+2026-12-10 19:58:51,087 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:58:51,093 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000006_0 is done. And is in the process of committing
+2026-12-10 19:58:51,100 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:58:51,100 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000006_0' done.
+2026-12-10 19:58:51,104 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000006_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=21495
+		FILE: Number of bytes written=34463090
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=117469184
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=17
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194209
+		Map output records=194017
+		Map output bytes=4432353
+		Map output materialized bytes=4820393
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194017
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=211
+		Total committed heap usage (bytes)=1244135424
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=192
+2026-12-10 19:58:51,105 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000006_0
+2026-12-10 19:58:51,105 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000007_0
+2026-12-10 19:58:51,115 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:51,116 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:51,117 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:51,119 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:58:51,130 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:117440512+16777216
+2026-12-10 19:58:51,170 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:58:51,171 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:58:51,173 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:58:51,174 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:58:51,174 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:58:51,175 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:58:53,139 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:58:53,140 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:58:53,140 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:58:53,140 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4430413; bufvoid = 104857600
+2026-12-10 19:58:53,140 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438068(101752272); length = 776329/6553600
+2026-12-10 19:58:53,250 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:58:53,255 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000007_0 is done. And is in the process of committing
+2026-12-10 19:58:53,262 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:58:53,262 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000007_0' done.
+2026-12-10 19:58:53,263 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000007_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=22726
+		FILE: Number of bytes written=39281707
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=134250496
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=19
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194257
+		Map output records=194083
+		Map output bytes=4430413
+		Map output materialized bytes=4818585
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194083
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=219
+		Total committed heap usage (bytes)=1284505600
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=174
+2026-12-10 19:58:53,263 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000007_0
+2026-12-10 19:58:53,263 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000008_0
+2026-12-10 19:58:53,265 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:53,265 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:53,266 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:53,266 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:58:53,269 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:134217728+16777216
+2026-12-10 19:58:53,292 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:58:53,292 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:58:53,293 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:58:53,294 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:58:53,295 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:58:53,298 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:58:54,311 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:58:54,312 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:58:54,313 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:58:54,313 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4431911; bufvoid = 104857600
+2026-12-10 19:58:54,313 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438344(101753376); length = 776053/6553600
+2026-12-10 19:58:54,420 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:58:54,425 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000008_0 is done. And is in the process of committing
+2026-12-10 19:58:54,437 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:58:54,437 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000008_0' done.
+2026-12-10 19:58:54,438 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000008_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=23957
+		FILE: Number of bytes written=44101684
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=151031808
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=21
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194211
+		Map output records=194014
+		Map output bytes=4431911
+		Map output materialized bytes=4819945
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194014
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=79
+		Total committed heap usage (bytes)=1315962880
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=197
+2026-12-10 19:58:54,438 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000008_0
+2026-12-10 19:58:54,439 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000009_0
+2026-12-10 19:58:54,441 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:54,441 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:54,442 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:54,443 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:58:54,451 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:150994944+16777216
+2026-12-10 19:58:54,498 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:58:54,499 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:58:54,499 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:58:54,499 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:58:54,499 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:58:54,500 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:58:56,504 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:58:56,504 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:58:56,504 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:58:56,505 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4431340; bufvoid = 104857600
+2026-12-10 19:58:56,505 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438208(101752832); length = 776189/6553600
+2026-12-10 19:58:56,665 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:58:56,669 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000009_0 is done. And is in the process of committing
+2026-12-10 19:58:56,678 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:58:56,678 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000009_0' done.
+2026-12-10 19:58:56,679 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000009_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=25188
+		FILE: Number of bytes written=48921158
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=167813120
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=23
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194236
+		Map output records=194048
+		Map output bytes=4431340
+		Map output materialized bytes=4819442
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194048
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=137
+		Total committed heap usage (bytes)=1345323008
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=188
+2026-12-10 19:58:56,679 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000009_0
+2026-12-10 19:58:56,679 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000010_0
+2026-12-10 19:58:56,688 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:56,692 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:56,693 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:56,698 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:58:56,702 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:167772160+16777216
+2026-12-10 19:58:56,765 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:58:56,765 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:58:56,766 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:58:56,766 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:58:56,766 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:58:56,771 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:58:58,455 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:58:58,457 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:58:58,460 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:58:58,460 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4430950; bufvoid = 104857600
+2026-12-10 19:58:58,460 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438192(101752768); length = 776205/6553600
+2026-12-10 19:58:58,659 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:58:58,663 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000010_0 is done. And is in the process of committing
+2026-12-10 19:58:58,673 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:58:58,673 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000010_0' done.
+2026-12-10 19:58:58,675 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000010_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=25907
+		FILE: Number of bytes written=53740250
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=184594432
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=25
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194251
+		Map output records=194052
+		Map output bytes=4430950
+		Map output materialized bytes=4819060
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194052
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=149
+		Total committed heap usage (bytes)=1385693184
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=199
+2026-12-10 19:58:58,675 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000010_0
+2026-12-10 19:58:58,675 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000011_0
+2026-12-10 19:58:58,682 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:58:58,683 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:58:58,683 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:58:58,686 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:58:58,692 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:184549376+16777216
+2026-12-10 19:58:58,723 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:58:58,724 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:58:58,724 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:58:58,724 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:58:58,724 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:58:58,725 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:59:00,639 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:59:00,640 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:59:00,640 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:59:00,640 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4431885; bufvoid = 104857600
+2026-12-10 19:59:00,640 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438292(101753168); length = 776105/6553600
+2026-12-10 19:59:00,733 INFO  [main] mapreduce.Job (Job.java:monitorAndPrintJob(1754)) -  map 69% reduce 0%
+2026-12-10 19:59:00,894 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:59:00,899 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000011_0 is done. And is in the process of committing
+2026-12-10 19:59:00,927 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:59:00,927 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000011_0' done.
+2026-12-10 19:59:00,928 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000011_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=26626
+		FILE: Number of bytes written=58560227
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=201375744
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=27
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194213
+		Map output records=194027
+		Map output bytes=4431885
+		Map output materialized bytes=4819945
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194027
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=93
+		Total committed heap usage (bytes)=1386741760
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=186
+2026-12-10 19:59:00,928 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000011_0
+2026-12-10 19:59:00,928 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000012_0
+2026-12-10 19:59:00,930 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:59:00,930 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:59:00,930 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:59:00,931 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:59:00,935 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:201326592+16777216
+2026-12-10 19:59:00,983 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:59:00,984 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:59:00,984 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:59:00,984 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:59:00,984 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:59:00,987 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:59:01,734 INFO  [main] mapreduce.Job (Job.java:monitorAndPrintJob(1754)) -  map 100% reduce 0%
+2026-12-10 19:59:02,916 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:59:02,916 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:59:02,916 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:59:02,917 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4431988; bufvoid = 104857600
+2026-12-10 19:59:02,917 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438272(101753088); length = 776125/6553600
+2026-12-10 19:59:03,045 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:59:03,050 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000012_0 is done. And is in the process of committing
+2026-12-10 19:59:03,056 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:59:03,057 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000012_0' done.
+2026-12-10 19:59:03,057 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000012_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=27345
+		FILE: Number of bytes written=63380317
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=218157056
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=29
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194223
+		Map output records=194032
+		Map output bytes=4431988
+		Map output materialized bytes=4820058
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194032
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=479
+		Total committed heap usage (bytes)=1410859008
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=191
+2026-12-10 19:59:03,058 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000012_0
+2026-12-10 19:59:03,058 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000013_0
+2026-12-10 19:59:03,062 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:59:03,062 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:59:03,063 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:59:03,064 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:59:03,067 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:218103808+16777216
+2026-12-10 19:59:03,088 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:59:03,088 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:59:03,088 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:59:03,088 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:59:03,088 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:59:03,089 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:59:04,547 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:59:04,549 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:59:04,549 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:59:04,550 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4431656; bufvoid = 104857600
+2026-12-10 19:59:04,550 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438252(101753008); length = 776145/6553600
+2026-12-10 19:59:04,740 INFO  [main] mapreduce.Job (Job.java:monitorAndPrintJob(1754)) -  map 81% reduce 0%
+2026-12-10 19:59:04,778 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:59:04,786 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000013_0 is done. And is in the process of committing
+2026-12-10 19:59:04,805 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:59:04,805 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000013_0' done.
+2026-12-10 19:59:04,806 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000013_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=28064
+		FILE: Number of bytes written=68200085
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=234938368
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=31
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194216
+		Map output records=194037
+		Map output bytes=4431656
+		Map output materialized bytes=4819736
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194037
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=34
+		Total committed heap usage (bytes)=1411383296
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=179
+2026-12-10 19:59:04,806 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000013_0
+2026-12-10 19:59:04,806 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000014_0
+2026-12-10 19:59:04,807 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:59:04,808 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:59:04,808 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:59:04,819 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:59:04,822 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:234881024+16777216
+2026-12-10 19:59:04,867 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:59:04,867 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:59:04,868 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:59:04,868 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:59:04,868 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:59:04,878 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:59:05,741 INFO  [main] mapreduce.Job (Job.java:monitorAndPrintJob(1754)) -  map 100% reduce 0%
+2026-12-10 19:59:06,394 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:59:06,395 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:59:06,395 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:59:06,395 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 4431992; bufvoid = 104857600
+2026-12-10 19:59:06,395 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25438292(101753168); length = 776105/6553600
+2026-12-10 19:59:06,500 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:59:06,503 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000014_0 is done. And is in the process of committing
+2026-12-10 19:59:06,512 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:59:06,513 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000014_0' done.
+2026-12-10 19:59:06,514 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000014_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=28783
+		FILE: Number of bytes written=73020169
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=251719680
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=33
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=194230
+		Map output records=194027
+		Map output bytes=4431992
+		Map output materialized bytes=4820052
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=194027
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=137
+		Total committed heap usage (bytes)=1440219136
+	File Input Format Counters 
+		Bytes Read=16781312
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=203
+2026-12-10 19:59:06,514 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000014_0
+2026-12-10 19:59:06,514 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(252)) - Starting task: attempt_local953883882_0001_m_000015_0
+2026-12-10 19:59:06,516 INFO  [LocalJobRunner Map Task Executor #0] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:59:06,516 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:59:06,516 INFO  [LocalJobRunner Map Task Executor #0] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:59:06,517 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:59:06,523 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:runNewMapper(769)) - Processing split: hdfs://namenode:8020/ddia/input/events.csv:251658240+10485786
+2026-12-10 19:59:06,555 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:setEquator(1230)) - (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-10 19:59:06,556 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1023)) - mapreduce.task.io.sort.mb: 100
+2026-12-10 19:59:06,556 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1024)) - soft limit at 83886080
+2026-12-10 19:59:06,556 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1025)) - bufstart = 0; bufvoid = 104857600
+2026-12-10 19:59:06,556 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:init(1026)) - kvstart = 26214396; length = 6553600
+2026-12-10 19:59:06,557 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:createSortingCollector(410)) - Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-10 19:59:07,327 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 
+2026-12-10 19:59:07,327 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1487)) - Starting flush of map output
+2026-12-10 19:59:07,328 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1509)) - Spilling map output
+2026-12-10 19:59:07,328 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1510)) - bufstart = 0; bufend = 2769914; bufvoid = 104857600
+2026-12-10 19:59:07,328 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:flush(1512)) - kvstart = 26214396(104857584); kvend = 25729324(102917296); length = 485073/6553600
+2026-12-10 19:59:07,444 INFO  [LocalJobRunner Map Task Executor #0] mapred.MapTask (MapTask.java:sortAndSpill(1710)) - Finished spill 0
+2026-12-10 19:59:07,456 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_m_000015_0 is done. And is in the process of committing
+2026-12-10 19:59:07,466 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - map
+2026-12-10 19:59:07,467 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_m_000015_0' done.
+2026-12-10 19:59:07,469 INFO  [LocalJobRunner Map Task Executor #0] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_m_000015_0: Counters: 24
+	File System Counters
+		FILE: Number of bytes read=28990
+		FILE: Number of bytes written=76032659
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=262205466
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=35
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=121373
+		Map output records=121269
+		Map output bytes=2769914
+		Map output materialized bytes=3012458
+		Input split bytes=107
+		Combine input records=0
+		Spilled Records=121269
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=53
+		Total committed heap usage (bytes)=1437073408
+	File Input Format Counters 
+		Bytes Read=10485786
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=104
+2026-12-10 19:59:07,469 INFO  [LocalJobRunner Map Task Executor #0] mapred.LocalJobRunner (LocalJobRunner.java:run(277)) - Finishing task: attempt_local953883882_0001_m_000015_0
+2026-12-10 19:59:07,478 INFO  [Thread-8] mapred.LocalJobRunner (LocalJobRunner.java:runTasks(486)) - map task executor complete.
+2026-12-10 19:59:07,488 INFO  [Thread-8] mapred.LocalJobRunner (LocalJobRunner.java:runTasks(478)) - Waiting for reduce tasks
+2026-12-10 19:59:07,488 INFO  [pool-6-thread-1] mapred.LocalJobRunner (LocalJobRunner.java:run(330)) - Starting task: attempt_local953883882_0001_r_000000_0
+2026-12-10 19:59:07,519 INFO  [pool-6-thread-1] output.PathOutputCommitterFactory (PathOutputCommitterFactory.java:getCommitterFactory(174)) - No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-12-10 19:59:07,519 INFO  [pool-6-thread-1] output.FileOutputCommitter (FileOutputCommitter.java:<init>(142)) - File Output Committer Algorithm version is 2
+2026-12-10 19:59:07,519 INFO  [pool-6-thread-1] output.FileOutputCommitter (FileOutputCommitter.java:<init>(157)) - FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-10 19:59:07,524 INFO  [pool-6-thread-1] mapred.Task (Task.java:initialize(626)) -  Using ResourceCalculatorProcessTree : [ ]
+2026-12-10 19:59:07,566 INFO  [pool-6-thread-1] mapred.ReduceTask (ReduceTask.java:run(363)) - Using ShuffleConsumerPlugin: org.apache.hadoop.mapreduce.task.reduce.Shuffle@e4a0141
+2026-12-10 19:59:07,576 WARN  [pool-6-thread-1] impl.MetricsSystemImpl (MetricsSystemImpl.java:init(151)) - JobTracker metrics system already initialized!
+2026-12-10 19:59:07,677 INFO  [pool-6-thread-1] reduce.MergeManagerImpl (MergeManagerImpl.java:<init>(208)) - MergerManager: memoryLimit=1280101504, maxSingleShuffleLimit=320025376, mergeThreshold=844867008, ioSortFactor=10, memToMemMergeOutputsThreshold=10
+2026-12-10 19:59:07,683 INFO  [EventFetcher for fetching Map Completion Events] reduce.EventFetcher (EventFetcher.java:run(61)) - attempt_local953883882_0001_r_000000_0 Thread started: EventFetcher for fetching Map Completion Events
+2026-12-10 19:59:07,820 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000000_0 decomp: 4820204 len: 4820208 to MEMORY
+2026-12-10 19:59:07,866 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4820204 bytes from map-output for attempt_local953883882_0001_m_000000_0
+2026-12-10 19:59:07,887 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4820204, inMemoryMapOutputs.size() -> 1, commitMemory -> 0, usedMemory ->4820204
+2026-12-10 19:59:07,914 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000006_0 decomp: 4820389 len: 4820393 to MEMORY
+2026-12-10 19:59:07,956 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4820389 bytes from map-output for attempt_local953883882_0001_m_000006_0
+2026-12-10 19:59:07,959 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4820389, inMemoryMapOutputs.size() -> 2, commitMemory -> 4820204, usedMemory ->9640593
+2026-12-10 19:59:07,962 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000012_0 decomp: 4820054 len: 4820058 to MEMORY
+2026-12-10 19:59:07,976 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4820054 bytes from map-output for attempt_local953883882_0001_m_000012_0
+2026-12-10 19:59:07,977 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4820054, inMemoryMapOutputs.size() -> 3, commitMemory -> 9640593, usedMemory ->14460647
+2026-12-10 19:59:07,982 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000005_0 decomp: 4819794 len: 4819798 to MEMORY
+2026-12-10 19:59:07,999 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4819794 bytes from map-output for attempt_local953883882_0001_m_000005_0
+2026-12-10 19:59:08,001 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4819794, inMemoryMapOutputs.size() -> 4, commitMemory -> 14460647, usedMemory ->19280441
+2026-12-10 19:59:08,005 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000011_0 decomp: 4819941 len: 4819945 to MEMORY
+2026-12-10 19:59:08,020 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4819941 bytes from map-output for attempt_local953883882_0001_m_000011_0
+2026-12-10 19:59:08,022 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4819941, inMemoryMapOutputs.size() -> 5, commitMemory -> 19280441, usedMemory ->24100382
+2026-12-10 19:59:08,039 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000004_0 decomp: 4821201 len: 4821205 to MEMORY
+2026-12-10 19:59:08,097 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4821201 bytes from map-output for attempt_local953883882_0001_m_000004_0
+2026-12-10 19:59:08,099 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4821201, inMemoryMapOutputs.size() -> 6, commitMemory -> 24100382, usedMemory ->28921583
+2026-12-10 19:59:08,103 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000010_0 decomp: 4819056 len: 4819060 to MEMORY
+2026-12-10 19:59:08,135 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4819056 bytes from map-output for attempt_local953883882_0001_m_000010_0
+2026-12-10 19:59:08,136 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4819056, inMemoryMapOutputs.size() -> 7, commitMemory -> 28921583, usedMemory ->33740639
+2026-12-10 19:59:08,145 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000003_0 decomp: 4819321 len: 4819325 to MEMORY
+2026-12-10 19:59:08,180 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4819321 bytes from map-output for attempt_local953883882_0001_m_000003_0
+2026-12-10 19:59:08,180 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4819321, inMemoryMapOutputs.size() -> 8, commitMemory -> 33740639, usedMemory ->38559960
+2026-12-10 19:59:08,195 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000009_0 decomp: 4819438 len: 4819442 to MEMORY
+2026-12-10 19:59:08,219 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4819438 bytes from map-output for attempt_local953883882_0001_m_000009_0
+2026-12-10 19:59:08,220 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4819438, inMemoryMapOutputs.size() -> 9, commitMemory -> 38559960, usedMemory ->43379398
+2026-12-10 19:59:08,223 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000015_0 decomp: 3012454 len: 3012458 to MEMORY
+2026-12-10 19:59:08,234 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 3012454 bytes from map-output for attempt_local953883882_0001_m_000015_0
+2026-12-10 19:59:08,236 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 3012454, inMemoryMapOutputs.size() -> 10, commitMemory -> 43379398, usedMemory ->46391852
+2026-12-10 19:59:08,252 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000002_0 decomp: 4819830 len: 4819834 to MEMORY
+2026-12-10 19:59:08,268 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4819830 bytes from map-output for attempt_local953883882_0001_m_000002_0
+2026-12-10 19:59:08,270 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4819830, inMemoryMapOutputs.size() -> 11, commitMemory -> 46391852, usedMemory ->51211682
+2026-12-10 19:59:08,276 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000008_0 decomp: 4819941 len: 4819945 to MEMORY
+2026-12-10 19:59:08,293 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4819941 bytes from map-output for attempt_local953883882_0001_m_000008_0
+2026-12-10 19:59:08,294 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4819941, inMemoryMapOutputs.size() -> 12, commitMemory -> 51211682, usedMemory ->56031623
+2026-12-10 19:59:08,303 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000014_0 decomp: 4820048 len: 4820052 to MEMORY
+2026-12-10 19:59:08,313 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4820048 bytes from map-output for attempt_local953883882_0001_m_000014_0
+2026-12-10 19:59:08,314 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4820048, inMemoryMapOutputs.size() -> 13, commitMemory -> 56031623, usedMemory ->60851671
+2026-12-10 19:59:08,324 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000001_0 decomp: 4819207 len: 4819211 to MEMORY
+2026-12-10 19:59:08,355 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4819207 bytes from map-output for attempt_local953883882_0001_m_000001_0
+2026-12-10 19:59:08,356 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4819207, inMemoryMapOutputs.size() -> 14, commitMemory -> 60851671, usedMemory ->65670878
+2026-12-10 19:59:08,366 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000007_0 decomp: 4818581 len: 4818585 to MEMORY
+2026-12-10 19:59:08,428 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4818581 bytes from map-output for attempt_local953883882_0001_m_000007_0
+2026-12-10 19:59:08,428 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4818581, inMemoryMapOutputs.size() -> 15, commitMemory -> 65670878, usedMemory ->70489459
+2026-12-10 19:59:08,432 INFO  [localfetcher#1] reduce.LocalFetcher (LocalFetcher.java:copyMapOutput(147)) - localfetcher#1 about to shuffle output of map attempt_local953883882_0001_m_000013_0 decomp: 4819732 len: 4819736 to MEMORY
+2026-12-10 19:59:08,447 INFO  [localfetcher#1] reduce.InMemoryMapOutput (InMemoryMapOutput.java:doShuffle(94)) - Read 4819732 bytes from map-output for attempt_local953883882_0001_m_000013_0
+2026-12-10 19:59:08,448 INFO  [localfetcher#1] reduce.MergeManagerImpl (MergeManagerImpl.java:closeInMemoryFile(323)) - closeInMemoryFile -> map-output of size: 4819732, inMemoryMapOutputs.size() -> 16, commitMemory -> 70489459, usedMemory ->75309191
+2026-12-10 19:59:08,454 INFO  [EventFetcher for fetching Map Completion Events] reduce.EventFetcher (EventFetcher.java:run(76)) - EventFetcher is interrupted.. Returning
+2026-12-10 19:59:08,467 INFO  [pool-6-thread-1] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 16 / 16 copied.
+2026-12-10 19:59:08,470 INFO  [pool-6-thread-1] reduce.MergeManagerImpl (MergeManagerImpl.java:finalMerge(699)) - finalMerge called with 16 in-memory map-outputs and 0 on-disk map-outputs
+2026-12-10 19:59:08,518 INFO  [pool-6-thread-1] mapred.Merger (Merger.java:merge(607)) - Merging 16 sorted segments
+2026-12-10 19:59:08,522 INFO  [pool-6-thread-1] mapred.Merger (Merger.java:merge(706)) - Down to the last merge-pass, with 16 segments left of total size: 75308967 bytes
+2026-12-10 19:59:12,307 INFO  [pool-6-thread-1] reduce.MergeManagerImpl (MergeManagerImpl.java:finalMerge(768)) - Merged 16 segments, 75309191 bytes to disk to satisfy reduce memory limit
+2026-12-10 19:59:12,308 INFO  [pool-6-thread-1] reduce.MergeManagerImpl (MergeManagerImpl.java:finalMerge(798)) - Merging 1 files, 75309165 bytes from disk
+2026-12-10 19:59:12,312 INFO  [pool-6-thread-1] reduce.MergeManagerImpl (MergeManagerImpl.java:finalMerge(813)) - Merging 0 segments, 0 bytes from memory into reduce
+2026-12-10 19:59:12,312 INFO  [pool-6-thread-1] mapred.Merger (Merger.java:merge(607)) - Merging 1 sorted segments
+2026-12-10 19:59:12,318 INFO  [pool-6-thread-1] mapred.Merger (Merger.java:merge(706)) - Down to the last merge-pass, with 1 segments left of total size: 75309147 bytes
+2026-12-10 19:59:12,319 INFO  [pool-6-thread-1] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 16 / 16 copied.
+2026-12-10 19:59:12,447 INFO  [pool-6-thread-1] Configuration.deprecation (Configuration.java:logDeprecation(1462)) - mapred.skip.on is deprecated. Instead, use mapreduce.job.skiprecords
+2026-12-10 19:59:15,259 INFO  [pool-6-thread-1] mapred.Task (Task.java:done(1244)) - Task:attempt_local953883882_0001_r_000000_0 is done. And is in the process of committing
+2026-12-10 19:59:15,266 INFO  [pool-6-thread-1] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - 16 / 16 copied.
+2026-12-10 19:59:15,266 INFO  [pool-6-thread-1] mapred.Task (Task.java:commit(1421)) - Task attempt_local953883882_0001_r_000000_0 is allowed to commit now
+2026-12-10 19:59:15,320 INFO  [pool-6-thread-1] output.FileOutputCommitter (FileOutputCommitter.java:commitTask(609)) - Saved output of task 'attempt_local953883882_0001_r_000000_0' to hdfs://namenode:8020/ddia/output/event-stats-no-combiner
+2026-12-10 19:59:15,322 INFO  [pool-6-thread-1] mapred.LocalJobRunner (LocalJobRunner.java:statusUpdate(634)) - reduce > reduce
+2026-12-10 19:59:15,322 INFO  [pool-6-thread-1] mapred.Task (Task.java:sendDone(1380)) - Task 'attempt_local953883882_0001_r_000000_0' done.
+2026-12-10 19:59:15,323 INFO  [pool-6-thread-1] mapred.Task (Task.java:done(1276)) - Final Counters for attempt_local953883882_0001_r_000000_0: Counters: 30
+	File System Counters
+		FILE: Number of bytes read=150647922
+		FILE: Number of bytes written=151341824
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=262205466
+		HDFS: Number of bytes written=123
+		HDFS: Number of read operations=40
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=3
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=5
+		Reduce shuffle bytes=75309255
+		Reduce input records=3031769
+		Reduce output records=5
+		Spilled Records=3031769
+		Shuffled Maps =16
+		Failed Shuffles=0
+		Merged Map outputs=16
+		GC time elapsed (ms)=0
+		Total committed heap usage (bytes)=1437073408
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Output Format Counters 
+		Bytes Written=123
+2026-12-10 19:59:15,323 INFO  [pool-6-thread-1] mapred.LocalJobRunner (LocalJobRunner.java:run(353)) - Finishing task: attempt_local953883882_0001_r_000000_0
+2026-12-10 19:59:15,323 INFO  [Thread-8] mapred.LocalJobRunner (LocalJobRunner.java:runTasks(486)) - reduce task executor complete.
+2026-12-10 19:59:15,755 INFO  [main] mapreduce.Job (Job.java:monitorAndPrintJob(1754)) -  map 100% reduce 100%
+2026-12-10 19:59:15,756 INFO  [main] mapreduce.Job (Job.java:monitorAndPrintJob(1765)) - Job job_local953883882_0001 completed successfully
+2026-12-10 19:59:15,796 INFO  [main] mapreduce.Job (Job.java:monitorAndPrintJob(1772)) - Counters: 37
+	File System Counters
+		FILE: Number of bytes read=151005002
+		FILE: Number of bytes written=816598016
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=2538168372
+		HDFS: Number of bytes written=123
+		HDFS: Number of read operations=360
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=19
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=3034799
+		Map output records=3031769
+		Map output bytes=69245621
+		Map output materialized bytes=75309255
+		Input split bytes=1712
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=5
+		Reduce shuffle bytes=75309255
+		Reduce input records=3031769
+		Reduce output records=5
+		Spilled Records=6063538
+		Shuffled Maps =16
+		Failed Shuffles=0
+		Merged Map outputs=16
+		GC time elapsed (ms)=2781
+		Total committed heap usage (bytes)=21301297152
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=262205466
+	File Output Format Counters 
+		Bytes Written=123
+	ru.itmo.ddia.hw4.mapreduce.EventCounters
+		BROKEN_RECORDS=3030
+BROKEN_RECORDS=3030
+MAP_OUTPUT_RECORDS=3031769
+REDUCE_INPUT_RECORDS=3031769
+WARNING: log4j.properties is not found. HADOOP_CONF_DIR may be incomplete.
+add_to_cart	454302	609439897.23
+click	757276	0.00
+purchase	364704	489570116.77
+refund	91133	122144757.94
+view	1364354	0.00

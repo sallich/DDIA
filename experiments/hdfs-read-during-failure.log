@@ -1,0 +1,2 @@
+WARNING: log4j.properties is not found. HADOOP_CONF_DIR may be incomplete.
+READ_BYTES=262144026
