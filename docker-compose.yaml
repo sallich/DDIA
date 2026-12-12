@@ -1,0 +1,228 @@
+name: ddia-hw4
+
+x-hadoop-common: &hadoop-common
+  image: apache/hadoop:3.4.1
+  platform: linux/amd64
+  user: root
+  networks: [ddia]
+  environment: &hadoop-environment
+    HADOOP_HOME: /opt/hadoop
+    DFS_REPLICATION: ${DFS_REPLICATION:?Set DFS_REPLICATION in .env}
+    DFS_BLOCKSIZE: ${DFS_BLOCKSIZE:?Set DFS_BLOCKSIZE in .env}
+
+x-app-common: &app-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: ddia-hw4/app:0.1.0
+  restart: "no"
+  networks: [ddia]
+
+services:
+  # Part 1: HDFS and deterministic CSV generation
+  namenode:
+    <<: *hadoop-common
+    container_name: hw4-namenode
+    hostname: namenode
+    restart: unless-stopped
+    command:
+      - bash
+      - -c
+      - |
+        mkdir -p /hadoop/dfs/name
+        chown -R hadoop:hadoop /hadoop/dfs/name
+        if [ ! -f /hadoop/dfs/name/current/VERSION ]; then
+          su hadoop -c "/opt/hadoop/bin/hdfs namenode -format -nonInteractive -force -clusterId ddia-hw4"
+        fi
+        exec su hadoop -c "/opt/hadoop/bin/hdfs namenode"
+    ports:
+      - "9870:9870"
+      - "8020:8020"
+    volumes:
+      - namenode-data:/hadoop/dfs/name
+      - ./hadoop/conf:/opt/hadoop/etc/hadoop:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9870/dfshealth.html >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+  datanode-1:
+    <<: *hadoop-common
+    container_name: hw4-datanode-1
+    hostname: datanode-1
+    restart: unless-stopped
+    command: ["bash", "-c", "mkdir -p /hadoop/dfs/data && chown -R hadoop:hadoop /hadoop/dfs/data && exec su hadoop -c '/opt/hadoop/bin/hdfs datanode'"]
+    depends_on:
+      namenode: { condition: service_healthy }
+    volumes:
+      - datanode-1-data:/hadoop/dfs/data
+      - ./hadoop/conf:/opt/hadoop/etc/hadoop:ro
+
+  datanode-2:
+    <<: *hadoop-common
+    container_name: hw4-datanode-2
+    hostname: datanode-2
+    restart: unless-stopped
+    command: ["bash", "-c", "mkdir -p /hadoop/dfs/data && chown -R hadoop:hadoop /hadoop/dfs/data && exec su hadoop -c '/opt/hadoop/bin/hdfs datanode'"]
+    depends_on:
+      namenode: { condition: service_healthy }
+    volumes:
+      - datanode-2-data:/hadoop/dfs/data
+      - ./hadoop/conf:/opt/hadoop/etc/hadoop:ro
+
+  datanode-3:
+    <<: *hadoop-common
+    container_name: hw4-datanode-3
+    hostname: datanode-3
+    restart: unless-stopped
+    command: ["bash", "-c", "mkdir -p /hadoop/dfs/data && chown -R hadoop:hadoop /hadoop/dfs/data && exec su hadoop -c '/opt/hadoop/bin/hdfs datanode'"]
+    depends_on:
+      namenode: { condition: service_healthy }
+    volumes:
+      - datanode-3-data:/hadoop/dfs/data
+      - ./hadoop/conf:/opt/hadoop/etc/hadoop:ro
+
+  events-generator:
+    <<: *app-common
+    container_name: hw4-events-generator
+    command: ["generate"]
+    environment:
+      GENERATOR_OUTPUT: /data/events.csv
+      GENERATOR_TARGET_BYTES: ${GENERATOR_TARGET_BYTES:-262144000}
+      GENERATOR_SEED: ${GENERATOR_SEED:-42}
+      GENERATOR_BROKEN_RATE: ${GENERATOR_BROKEN_RATE:-0.001}
+    volumes:
+      - generated-data:/data
+
+  hadoop-init:
+    <<: *hadoop-common
+    container_name: hw4-hadoop-init
+    restart: "no"
+    # Skip /opt/starter.sh: it tries to chmod the read-only CSV volume.
+    entrypoint: ["/usr/local/bin/dumb-init", "--"]
+    command: ["bash", "/opt/hw4/init-hdfs.sh"]
+    depends_on:
+      events-generator: { condition: service_completed_successfully }
+      namenode: { condition: service_healthy }
+      datanode-1: { condition: service_started }
+      datanode-2: { condition: service_started }
+      datanode-3: { condition: service_started }
+    volumes:
+      - generated-data:/data:ro
+      - ./hadoop/conf:/opt/hadoop/etc/hadoop:ro
+      - ./hadoop/init-hdfs.sh:/opt/hw4/init-hdfs.sh:ro
+
+  hdfs-client:
+    <<: *hadoop-common
+    container_name: hw4-hdfs-client
+    profiles: [tools]
+    restart: "no"
+    stdin_open: true
+    tty: true
+    command: ["bash"]
+    volumes:
+      - ./hadoop/conf:/opt/hadoop/etc/hadoop:ro
+      - ./build/libs:/opt/hw4/lib:ro
+      - ./hadoop/run-mapreduce.sh:/opt/hw4/bin/run-mapreduce.sh:ro
+      - ./experiments:/opt/hw4/experiments
+
+  # Part 2: ClickHouse. Templates are rendered only after explicit key choices
+  clickhouse-config:
+    image: alpine:3.22
+    container_name: hw4-clickhouse-config
+    restart: "no"
+    networks: [ddia]
+    environment:
+      CH_PARTITION_BY: ${CH_PARTITION_BY:?Set CH_PARTITION_BY in .env}
+      CH_ORDER_BY: ${CH_ORDER_BY:?Set CH_ORDER_BY in .env}
+      CLICKHOUSE_DEFAULT_PASSWORD: ${CLICKHOUSE_DEFAULT_PASSWORD:?Set CLICKHOUSE_DEFAULT_PASSWORD in .env}
+      CLICKHOUSE_ANALYST_PASSWORD: ${CLICKHOUSE_ANALYST_PASSWORD:?Set CLICKHOUSE_ANALYST_PASSWORD in .env}
+    command: ["sh", "/templates/render-init.sh"]
+    volumes:
+      - ./clickhouse/init:/templates:ro
+      - clickhouse-init:/out
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    container_name: hw4-clickhouse
+    restart: unless-stopped
+    networks: [ddia]
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_DEFAULT_PASSWORD:?Set CLICKHOUSE_DEFAULT_PASSWORD in .env}
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    depends_on:
+      clickhouse-config: { condition: service_completed_successfully }
+    ports:
+      - "${CLICKHOUSE_HTTP_PORT:-8123}:8123"
+      - "${CLICKHOUSE_NATIVE_PORT:-9000}:9000"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - clickhouse-init:/docker-entrypoint-initdb.d:ro
+      - ./clickhouse/queries:/queries:ro
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --user \"$${CLICKHOUSE_USER}\" --password \"$${CLICKHOUSE_PASSWORD}\" --query 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+  # Part 3: Redis with an atomic fixed-window rate limiter
+  redis:
+    image: redis:8.2-alpine
+    container_name: hw4-redis
+    restart: unless-stopped
+    networks: [ddia]
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - everysec
+      - --maxmemory
+      - ${REDIS_MAXMEMORY:-256mb}
+      - --maxmemory-policy
+      - ${REDIS_MAXMEMORY_POLICY:?Set REDIS_MAXMEMORY_POLICY in .env}
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis-load:
+    <<: *app-common
+    container_name: hw4-redis-load
+    profiles: [tools]
+    command: ["redis-load"]
+    depends_on:
+      redis: { condition: service_healthy }
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_SCENARIO: ${REDIS_SCENARIO:?Set REDIS_SCENARIO in .env}
+      REDIS_RATE_LIMIT: ${REDIS_RATE_LIMIT:-100}
+      REDIS_RATE_WINDOW_SECONDS: ${REDIS_RATE_WINDOW_SECONDS:-60}
+      REDIS_RATE_USERS: ${REDIS_RATE_USERS:-16}
+      LOAD_OPERATIONS: ${LOAD_OPERATIONS:-5000}
+      LOAD_CONCURRENCY: ${LOAD_CONCURRENCY:-16}
+
+networks:
+  ddia:
+    driver: bridge
+
+volumes:
+  namenode-data:
+  datanode-1-data:
+  datanode-2-data:
+  datanode-3-data:
+  generated-data:
+  clickhouse-data:
+  clickhouse-init:
+  redis-data:

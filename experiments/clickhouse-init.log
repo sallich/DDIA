@@ -1,0 +1,14 @@
+rows	first_event	last_event	months
+10000000	2026-09-11 20:10:00	2026-12-10 20:09:58	4
+CREATE TABLE default.events
+(
+    `event_time` DateTime,
+    `event_type` LowCardinality(String),
+    `user_id` UInt64,
+    `country` LowCardinality(String),
+    `amount` Decimal(12, 2)
+)
+ENGINE = MergeTree
+PARTITION BY toYYYYMM(event_time)
+ORDER BY (event_type, event_time, user_id)
+SETTINGS index_granularity = 8192

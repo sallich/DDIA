@@ -1,0 +1,6 @@
+ Container hw4-redis  Running
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Redis load: scenario=rate_limiter, run_id=bf091532-050f-4087-9e69-a6ebf7685dc1, requested=5000, succeeded=5000, failed=0, duration_ms=941, ops_per_second=5312.8476727517045
+Rate limiter: limit=100, window_seconds=60, users=16, allowed=1600, rejected=3400
